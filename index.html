@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>তুমি কেমন বউ পাবে? 😂</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f9ff;
+        padding: 30px;
+      }
+      .container {
+        max-width: 450px;
+        background: white;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px #bcd0e5;
+      }
+      input,
+      button,
+      select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+      }
+      button {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #3730a3;
+      }
+      .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        background: #e0f7fa;
+        display: none;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2 style="text-align: center">তুমি কেমন বউ পাবে? 😂</h2>
+
+      <select id="color">
+        <option value="">তোমার গায়ের রঙ নির্বাচন করো</option>
+        <option value="fair">উজ্জ্বল/ফর্সা</option>
+        <option value="brown">শ্যামলা</option>
+        <option value="dark">কালো</option>
+      </select>
+
+      <input type="number" id="salary" placeholder="মাসিক ইনকাম (টাকা)" />
+      <input type="number" id="height" placeholder="তোমার উচ্চতা (সেমি)" />
+
+      <button onclick="findWife()">দেখো তুমি কেমন বউ পাবে 😭👇</button>
+
+      <div class="result" id="resultBox"></div>
+    </div>
+
+    <script>
+      function findWife() {
+        let color = document.getElementById("color").value;
+        let salary = Number(document.getElementById("salary").value);
+        let height = Number(document.getElementById("height").value);
+        let box = document.getElementById("resultBox");
+
+        // Validation
+        if (!color || !salary || !height) {
+          box.style.display = "block";
+          box.style.background = "#ffe8e8";
+          box.innerHTML = "😡 সব তথ্য পূরণ না করলে তুমি কোন বউই পাবে না!";
+          return;
+        }
+
+        let result = "";
+
+        // Based on Salary
+        if (salary < 15000) {
+          result +=
+            "💸 তোমার ইনকাম দেখে মনে হচ্ছে <b>বাচ্চাদের স্কুলের ম্যাডাম টাইপ</b> বউ পাবে।<br><br>";
+        } else if (salary <= 30000) {
+          result +=
+            "💸 তুমি পাবে <b>মাঝারি রূপ-সৌন্দর্যের, ভালো মনের বউ</b>।<br><br>";
+        } else if (salary <= 60000) {
+          result +=
+            "💸 তুমি পাবে <b>স্মার্ট, সুন্দরী ও বুদ্ধিমতি বউ</b>।<br><br>";
+        } else {
+          result += "💸 ওহ! তুমি তো <b>মডেল লেভেলের বউ</b> পাবে 😍🔥<br><br>";
+        }
+
+        // Based on Color
+        if (color === "fair")
+          result +=
+            "🎨 তোমার রঙ ফর্সা, তাই বউ তোমাকে দেখে প্রথমে বলবে: 'হায়রে হ্যান্ডসাম!' 😍<br><br>";
+        if (color === "brown")
+          result +=
+            "🎨 তোমার শ্যামলা রঙ দেখে বউ বলবে: 'এই যে চকলেট বয় আসছে!' 🍫<br><br>";
+        if (color === "dark")
+          result +=
+            "🎨 রঙ একটু কালো হলেও সমস্যা নেই! বউ বলবে: 'এই যে আমার ব্ল্যাক প্যান্থার!' 🐆<br><br>";
+
+        // Based on Height
+        if (height < 160) {
+          result +=
+            "📏 উচ্চতা কম, তাই বউ তোমাকে বলবে: 'কি কিউট মানুষ তুমি!' 😭💖<br>";
+        } else if (height <= 175) {
+          result += "📏 পারফেক্ট উচ্চতা! বউ বলবে: 'আমার হিরো!' 😎<br>";
+        } else {
+          result +=
+            "📏 একদম লম্বা! বউ বলবে: 'এই যে বাস্কেটবল প্লেয়ার!' 🏀🤣<br>";
+        }
+
+        // Show result
+        box.style.display = "block";
+        box.style.background = "#e0f7fa";
+        box.innerHTML = result;
+      }
+    </script>
+  </body>
+</html>
